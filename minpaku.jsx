@@ -203,6 +203,9 @@ function MinpakuProblem() {
           部屋を広げなくても、宿泊の可能性は広げられる。<br />
           カグラクは、家具と空間づくりからその方法をご提案します。
         </p>
+        <div className="il-k2-cta-row il-k2-cta-row--center">
+          <MpMainCta />
+        </div>
       </div>
     </section>
   );
@@ -283,6 +286,9 @@ function MinpakuPlan() {
         <p className="il-mp2-note il-mp2-note--center">
           どちらのプランが適しているか分からない場合も、物件の状況をお聞かせください。
         </p>
+        <div className="il-k2-cta-row il-k2-cta-row--center il-mp2-cta-after">
+          <MpMainCta />
+        </div>
       </div>
     </section>
   );
@@ -397,6 +403,9 @@ function MinpakuFlow() {
         <div className="il-k2-inset-note il-mp2-inset">
           <strong>ご相談時にあるとスムーズなもの</strong>
           物件の間取り図・客室の写真・現在または希望の宿泊定員・ご予算の目安。すべて揃っていなくても、まずはご相談ください。
+        </div>
+        <div className="il-k2-cta-row il-k2-cta-row--center">
+          <MpMainCta />
         </div>
       </div>
     </section>
