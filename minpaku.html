@@ -36,12 +36,106 @@ src="https://www.facebook.com/tr?id=2104492006656652&ev=PageView&noscript=1"
 <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
 <link rel="manifest" href="/site.webmanifest" />
-<meta name="description" content="民泊運営に必要な空間づくりを、選定から撤去・設置までワンストップで。集客と収益の両面を最大化する、カグラクの民泊オーナー・管理業者向けサービスです。" />
+<meta name="description" content="同じ広さで4人以上泊まれる、選ばれる客室へ。部屋に合わせてつくるバンクベッドを起点に、定員を増やす空間づくりをご提案します（定員は届出の範囲内）。運営代行会社様・民泊事業者様向けのサービスです。" />
 
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link rel="stylesheet" href="styles/tokens.css" />
 <link rel="stylesheet" href="styles/overrides.css" />
+<style>
+/* ---- 民泊ページ：表示の切り替え（is-min） ---- */
+.is-min [data-phase="later"] { display: none !important; }
+body:not(.is-min) [data-phase="min"] { display: none !important; }
+[hidden] { display: none !important; }
+.cta-min { display: none; }
+.is-min .cta-min { display: inline; }
+.is-min .cta-full { display: none; }
+
+/* ---- 民泊ページ専用（il-mp2-）：既存クラスの並べ方だけを足す ---- */
+.il-mp2-h1 { font-size: clamp(22px, 5.9vw, 40px); }
+.il-mp2-h1 span { display: inline-block; }
+@media (min-width: 960px) {
+  .il-mp2-h1 { font-size: clamp(26px, 2.6vw, 40px); }
+  /* ファーストビュー：コピーと写真の間を詰め、写真を大きく見せる */
+  #s1 .il-k2-hero__inner { grid-template-columns: 0.9fr 1.1fr; gap: 32px; }
+}
+.il-mp2-note { font-family: "Noto Sans JP", sans-serif; font-size: 12px; line-height: 1.8; color: var(--il-stone); margin: 14px 0 0; letter-spacing: 0.02em; }
+.il-mp2-note--center { text-align: center; margin-top: 28px; }
+.il-mp2-ph { width: 100%; display: flex; align-items: center; justify-content: center; background: var(--il-linen); border-radius: 4px; }
+.il-mp2-ph span { font-family: "Noto Sans JP", sans-serif; font-size: 12px; color: var(--il-stone); letter-spacing: 0.08em; }
+.il-mp2-cap { font-family: "Noto Sans JP", sans-serif; font-size: 12px; color: var(--il-stone); margin: 10px 0 0; letter-spacing: 0.04em; }
+.il-mp2-cards { display: grid; grid-template-columns: 1fr; gap: 24px; max-width: 1100px; margin-inline: auto; }
+.il-mp2-card-title { margin-top: 0; }
+.il-mp2-feature-label { font-family: "Noto Sans JP", sans-serif; font-size: 12px; font-weight: 500; letter-spacing: 0.16em; color: var(--il-green); }
+.il-mp2-photos { display: grid; grid-template-columns: 1fr; gap: 24px; margin: 56px 0 0; }
+.il-mp2-photos figure { margin: 0; }
+.il-mp2-lead { text-align: center; font-family: "Noto Sans JP", sans-serif; font-size: 15px; line-height: 1.9; color: var(--il-ink-soft); margin: -32px 0 40px; }
+.il-mp2-lead--after { margin: 36px 0 0; }
+.il-mp2-fig { aspect-ratio: 16 / 10; background: var(--il-cream); border: 1px dashed var(--il-linen); border-radius: 4px; }
+.il-mp2-inset { max-width: 760px; margin-inline: auto; }
+.il-mp2-inset strong { display: block; font-family: "Noto Serif JP", serif; font-weight: 600; font-size: 15px; color: var(--il-ink); margin-bottom: 6px; }
+.il-mp2-dl { margin: 14px 0 0; }
+.il-mp2-dl dt { font-family: "Noto Serif JP", serif; font-weight: 600; font-size: 14px; color: var(--il-ink); margin: 16px 0 0; }
+.il-mp2-dl dt:first-child { margin-top: 0; }
+.il-mp2-dl dd { font-family: "Noto Sans JP", sans-serif; font-size: 13.5px; line-height: 1.95; color: var(--il-ink-soft); margin: 6px 0 0; }
+.il-mp2-dl--lg { margin-top: 0; }
+.il-mp2-dl--lg dt { font-size: 17px; margin-top: 24px; }
+.il-mp2-br-pc { display: none; }
+.il-mp2-media-note { position: absolute; right: 12px; bottom: 10px; z-index: 2; color: #fff; font-family: "Noto Sans JP", sans-serif; font-size: 12px; letter-spacing: 0.04em; text-shadow: 0 0 4px rgba(0, 0, 0, 0.55); }
+.il-mp2-media-label { font-family: "Noto Sans JP", sans-serif; font-style: normal; font-size: 12px; letter-spacing: 0.12em; }
+.il-mp2-feature-label + .il-s-worry__title, .il-mp2-feature-label + .il-flow-step__title { margin-top: 8px; }
+.il-mp2-subhead { text-align: center; font-family: "Noto Serif JP", serif; font-weight: 500; font-size: clamp(20px, 2.4vw, 26px); line-height: 1.6; color: var(--il-ink); margin: 72px 0 36px; }
+.il-mp2-cta-after { margin-top: 28px; }
+.il-mp2-strengths { max-width: 1000px; margin-inline: auto; }
+.il-k2-hero__sub + .il-k2-hero__sub { margin-top: 10px; }
+body[data-page="minpaku"] .il-btn--lg { max-width: 100%; }
+@media (max-width: 479px) {
+  body[data-page="minpaku"] .il-k2-cta-row .il-btn { width: 100%; justify-content: center; padding-inline: 20px; }
+}
+@media (min-width: 768px) {
+  .il-mp2-cards { grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); grid-template-columns: none; }
+  .il-mp2-cards--2 { max-width: 900px; }
+  .il-mp2-photos { grid-template-columns: 1fr 1fr; }
+  .il-mp2-flow { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); max-width: 1100px; }
+  .il-mp2-br-pc { display: inline; }
+}
+/* ---- SUPPORT：2つの入口 → トータルサポートへ合流 ---- */
+.il-mp2-sup { max-width: 1040px; margin-inline: auto; }
+.il-mp2-sup ul { list-style: none; margin: 0; padding: 0; }
+.il-mp2-icon { display: block; width: 36px; height: 36px; color: var(--il-green); flex: none; }
+.il-mp2-sup__audiences { display: grid; grid-template-columns: 1fr; gap: 14px; }
+.il-mp2-sup__audience { background: var(--il-white, #fff); border: 1px solid var(--il-linen); border-radius: 6px; padding: 20px; }
+.il-mp2-sup__label { font-family: "Noto Sans JP", sans-serif; font-size: 13px; font-weight: 500; letter-spacing: 0.12em; color: var(--il-green); margin: 14px 0 0; }
+.il-mp2-sup__title { font-family: "Noto Serif JP", serif; font-weight: 600; font-size: clamp(18px, 2vw, 21px); line-height: 1.5; color: var(--il-ink); margin: 6px 0 0; }
+.il-mp2-sup__body { font-family: "Noto Sans JP", sans-serif; font-size: 14px; line-height: 1.8; color: var(--il-ink-soft); margin: 10px 0 0; letter-spacing: 0.02em; }
+.il-mp2-sup__connector { display: none; }
+.il-mp2-sup__bridge { position: relative; text-align: center; font-family: "Noto Sans JP", sans-serif; font-size: 13px; font-weight: 500; letter-spacing: 0.08em; color: var(--il-green); margin: 0; padding: 16px 0 34px; }
+.il-mp2-sup__bridge::before { content: ""; position: absolute; left: 50%; bottom: 10px; width: 1.5px; height: 18px; background: var(--il-green); transform: translateX(-50%); }
+.il-mp2-sup__bridge::after { content: ""; position: absolute; left: 50%; bottom: 9px; width: 8px; height: 8px; border-right: 1.5px solid var(--il-green); border-bottom: 1.5px solid var(--il-green); transform: translateX(-50%) rotate(45deg); }
+.il-mp2-sup__services { background: var(--il-green); border-radius: 6px; padding: 24px 20px; }
+.il-mp2-sup__services-label { text-align: center; font-family: "Noto Sans JP", sans-serif; font-size: 13px; font-weight: 500; letter-spacing: 0.2em; color: var(--il-cream); margin: 0; }
+.il-mp2-sup__services-title { text-align: center; font-family: "Noto Serif JP", serif; font-weight: 600; font-size: clamp(22px, 2.8vw, 30px); line-height: 1.5; letter-spacing: 0.04em; color: #fff; margin: 8px 0 0; }
+.il-mp2-sup__grid { display: grid; grid-template-columns: 1fr; gap: 12px; margin-top: 22px !important; }
+.il-mp2-sup__service { display: flex; gap: 14px; align-items: flex-start; background: var(--il-paper); border-radius: 4px; padding: 16px; }
+.il-mp2-sup__service .il-mp2-icon { width: 30px; height: 30px; margin-top: 2px; }
+.il-mp2-sup__service-title { font-family: "Noto Serif JP", serif; font-weight: 600; font-size: 16px; line-height: 1.5; color: var(--il-ink); margin: 0; }
+.il-mp2-sup__service .il-mp2-sup__body { margin-top: 6px; }
+@media (min-width: 768px) {
+  .il-mp2-sup__audiences { grid-template-columns: 1fr 1fr; gap: 24px; }
+  .il-mp2-sup__audience { padding: 28px 32px; }
+  .il-mp2-icon { width: 40px; height: 40px; }
+  .il-mp2-sup__bridge { display: none; }
+  /* 接続線：左右のカード中央から下り、中央で合流して下向き矢印になる */
+  .il-mp2-sup__connector { display: block; position: relative; height: 56px; }
+  .il-mp2-sup__connector::before { content: ""; position: absolute; top: 0; height: 24px; left: calc((100% - 24px) / 4); right: calc((100% - 24px) / 4); border: 1.5px solid var(--il-green); border-top: 0; }
+  .il-mp2-sup__connector::after { content: ""; position: absolute; top: 24px; bottom: 6px; left: 50%; width: 1.5px; background: var(--il-green); transform: translateX(-50%); }
+  .il-mp2-sup__connector span { position: absolute; left: 50%; bottom: 6px; width: 9px; height: 9px; border-right: 1.5px solid var(--il-green); border-bottom: 1.5px solid var(--il-green); transform: translateX(-50%) rotate(45deg); }
+  .il-mp2-sup__services { padding: 36px 40px 40px; }
+  .il-mp2-sup__grid { grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 28px !important; }
+  .il-mp2-sup__service { padding: 22px 24px; gap: 18px; }
+  .il-mp2-sup__service .il-mp2-icon { width: 34px; height: 34px; }
+}
+</style>
 
 <script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
 <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
@@ -49,7 +143,7 @@ src="https://www.facebook.com/tr?id=2104492006656652&ev=PageView&noscript=1"
 
 <!-- OGP / Twitter Card -->
 <meta property="og:title" content="民泊業者の方へ ｜ イノベーションライフ株式会社" />
-<meta property="og:description" content="民泊運営に必要な空間づくりを、選定から撤去・設置までワンストップで。集客と収益の両面を最大化する、カグラクの民泊オーナー・管理業者向けサービスです。" />
+<meta property="og:description" content="同じ広さで4人以上泊まれる、選ばれる客室へ。部屋に合わせてつくるバンクベッドを起点に、定員を増やす空間づくりをご提案します（定員は届出の範囲内）。運営代行会社様・民泊事業者様向けのサービスです。" />
 <meta property="og:image" content="https://kaguraku.jp/og-image.jpg" />
 <meta property="og:url" content="https://kaguraku.jp/minpaku.html" />
 <meta property="og:type" content="website" />
@@ -57,7 +151,7 @@ src="https://www.facebook.com/tr?id=2104492006656652&ev=PageView&noscript=1"
 <meta property="og:locale" content="ja_JP" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="民泊業者の方へ ｜ イノベーションライフ株式会社" />
-<meta name="twitter:description" content="民泊運営に必要な空間づくりを、選定から撤去・設置までワンストップで。集客と収益の両面を最大化する、カグラクの民泊オーナー・管理業者向けサービスです。" />
+<meta name="twitter:description" content="同じ広さで4人以上泊まれる、選ばれる客室へ。部屋に合わせてつくるバンクベッドを起点に、定員を増やす空間づくりをご提案します（定員は届出の範囲内）。運営代行会社様・民泊事業者様向けのサービスです。" />
 <meta name="twitter:image" content="https://kaguraku.jp/og-image.jpg" />
 </head>
 <body data-page="minpaku">

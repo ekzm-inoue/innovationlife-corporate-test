@@ -1,161 +1,143 @@
 // ============================================================
 // Innovation Life — Minpaku page (/minpaku/)
-// 民泊業者の方へ
+// 民泊業者の方へ（2026-11 構成変更版）
+//
+// 原稿：kaguraku_minpaku_lp_copy.md（コピーライターのリライト案）
+// CTA は「お問い合わせする」→ 既存のお問い合わせフォームに統一している。
+//
+// 表示の切り替え：<body class="is-min"> で data-phase="later" のブロックが消える
+// （現在 later は S7 と、非表示中の FAQ の一部だけ）。
+// 「要確認」のコメントは公開前に消す。
 // ============================================================
 
+const MP_CONTACT = 'contact-corporate.html';
+
+// 主 CTA：既存のお問い合わせフォームへ誘導する
+function MpMainCta() {
+  return (
+    <a className="il-btn il-btn--primary il-btn--lg" href={MP_CONTACT}>
+      お問い合わせする
+      <span className="il-arrow"></span>
+    </a>
+  );
+}
+
+// 仮の画像枠（写真は後で差し替える）
+function MpPhoto({ ratio, alt }) {
+  return (
+    <div className="il-mp2-ph" style={{ aspectRatio: ratio }} role="img" aria-label={alt}>
+      <span>写真（差し替え予定）</span>
+    </div>
+  );
+}
+
 const MINPAKU = {
-  heroImage: 'assets/mp_hero.png',
-  heroTitleEn: 'For Vacation Rentals',
-  heroTitleJa: '民泊業者様',
-
-  lead: {
-    eyebrow: 'WHY KAGURAKU',
-    title: [
-      '空間の価値を最大化し、',
-      { em: '運営の負担と収益' },
-      'を最適化。',
-    ],
-    body: 'カグラクは、家具・インテリアの選定から一括配送・組み立て・既存家具の撤去まで、民泊運営に必要な空間づくりをワンストップでご提案。「業務効率化」と「収益の最大化」を同時に実現する、戦略的パートナーとして伴走いたします。',
-  },
-
+  problems: [
+    { label: '宿泊定員', t: 'グループ予約を取りこぼしている', b: '家族や友人同士の旅行に対応したいけれど、今のベッド数では希望人数を受け入れられない。' },
+    { label: 'スペース', t: 'ベッドを増やすと、部屋が狭くなる', b: '宿泊定員は増やしたい。でも、荷物を広げる場所や、ゲストがくつろげるスペースも確保したい。' },
+    { label: '競合との差別化', t: '価格以外の魅力で選ばれたい', b: '周辺に似たような宿泊施設が多く、予約サイトの写真でも客室の魅力が伝わりにくい。' },
+  ],
   features: [
     {
-      num: '01',
-      eyebrow: 'ONE-STOP TURNKEY',
-      title: [
-        '空間まるごとを、',
-        { br: true },
-        { em: 'ワンストップ' },
-        'でプロデュース',
-      ],
-      body:
-        '家具を販売するだけではなく、壁紙・床・ラグ・照明・カーテンを含めた空間全体のコーディネートをご提案。家具の選定・調達から一括配送、現地での組み立て・設置までを承ります。管理業者様・オーナー様の手配やオペレーションの煩わしさを大幅に削減いたします。',
-      image: 'assets/mp_f1.png',
-      tags: ['壁・床・照明・カーテン', '一括配送・設置'],
+      no: '01', label: '物件に合わせたサイズ提案',
+      img: 'assets/mp2_point1.jpg', alt: '梁と柱のある客室に、すき間なく収まったバンクベッドのイメージ',
+      t: ['梁や柱のある部屋にも、', '無駄の少ないベッドスペースを。'],
+      b: '既製品では収まりにくい間取りも、寸法や天井の高さ、梁・柱の位置に合わせて検討。物件の特徴を活かし、限られたスペースを有効に使えるバンクベッドをご提案します。',
     },
     {
-      num: '02',
-      eyebrow: 'COST-EFFICIENT GROUP SOURCING',
-      title: [
-        '自社グループ商材で、',
-        { em: '原価から最適化' },
-      ],
-      body:
-        '4FULグループの商品調達力を活用することで、外部仕入れでは難しい価格・納期・在庫の柔軟性を確保。コストを抑えながらも、空間の質を落とさないご提案が可能です。',
-      image: 'assets/mp_f2.png',
-      tags: ['4FUL', 'sayan sayan', 'グループサプライ'],
-      reverse: true,
+      no: '02', label: '宿泊定員アップ',
+      img: 'assets/mp2_point2.jpg', alt: 'バンクベッドのある客室で、家族4人がくつろぐイメージ',
+      t: ['床面積はそのままに、', '家族やグループも泊まれる部屋へ。'],
+      b: '上下の空間を活用するバンクベッドなら、ベッドを横に並べるだけでは難しいレイアウトも検討できます。荷物置き場や生活動線にも配慮しながら、宿泊定員を見直すことで、これまで受け入れられなかったゲスト層の獲得を目指します。',
     },
     {
-      num: '03',
-      eyebrow: 'BUILT FOR CONVERSION',
-      title: [
-        '「写真映え」を意識した、',
-        { em: '集客を生む空間設計' },
-      ],
-      body:
-        'Airbnbをはじめとする予約プラットフォームで、最も重要な指標は「サムネイル写真での見栄え」。ターゲット層（インバウンド・20〜30代など）や立地（都会型／観光地型）に合わせたコンセプトルームをパッケージ化してご提案。宿泊者の満足度を高め、高評価レビューの獲得・宿泊単価の向上へ貢献します。',
-      image: 'assets/mp_f3.png',
-      tags: ['コンバージョン最適化', 'インバウンド向け', 'コンセプト設計'],
+      no: '03', label: '客室の印象アップ',
+      img: 'assets/mp2_point3.jpg', alt: '緑のアクセントウォールに木製バンクベッド2台を並べた、統一感のある客室のイメージ',
+      t: ['ただ寝るためのベッドから、', '泊まりたくなる客室の主役へ。'],
+      b: 'ベッドは客室の印象を左右する大きな家具のひとつ。素材や色合い、周囲の家具とのバランスまで考えることで、予約サイトの写真でも魅力が伝わる、統一感のある空間を目指します。',
     },
     {
-      num: '04',
-      eyebrow: 'MAXIMIZE OCCUPANCY',
-      title: [
-        '収容人数を最大化する、',
-        { em: '空間の有効活用' },
-      ],
-      body:
-        'ビジネスホテルとの差別化を図り、1部屋あたりの収益（利回り）を上げる最も効果的な手段は「収容人数を増やす」こと。部屋の上部のデッドスペースを有効活用できるデザイン性の高いバンクベッド（2段ベッド）や、空間に合わせたセミ造作家具を導入し、限られた平米数でも大人数（4名以上）が快適に宿泊できる環境を構築いたします。',
-      image: 'assets/mp_f4.png',
-      tags: ['バンクベッド', 'セミ造作家具', '4名以上収容'],
-      reverse: true,
+      no: '04', label: '設計・導入サポート',
+      img: 'assets/mp2_point4.jpg', alt: '担当者が図面と画面を使って、バンクベッドの導入を提案している打ち合わせのイメージ',
+      t: ['家具選びに悩む時間を、', '民泊運営に向き合う時間へ。'],
+      b: '物件の条件整理からバンクベッドのご提案、設置に向けた調整まで。家具と空間づくりの専門家がサポートし、オーナーさまの準備の負担を軽減します。',
     },
   ],
-
-  metrics: {
-    titleEn: 'IMPACT',
-    title: '導入の3つのインパクト',
-    sub: '管理業者様の「業務効率化」と、オーナー様の「収益最大化」を、同時に実現します。',
-    items: [
-      {
-        kpi: 'ワンストップ',
-        unit: '',
-        label: '選定から撤去・設置まで一括',
-        body: '複数業者への手配・調整が不要に。',
-      },
-      {
-        kpi: '収容人数UP',
-        unit: '',
-        label: '1室あたりの収容人数を拡張',
-        body: 'バンクベッド／造作家具の活用。',
-      },
-      {
-        kpi: '予約率向上',
-        unit: '',
-        label: '写真映えする空間で予約率向上',
-        body: 'プラットフォーム露出に最適化。',
-      },
-    ],
-  },
-
-  flow: {
-    title: 'ご導入の流れ',
-    titleEn: 'PROCESS',
-    sub: '物件のご共有から、撮影・運用開始まで。最短ルートでお手配いたします。',
-    steps: [
-      {
-        num: '01',
-        title: 'ヒアリング',
-        body: '物件情報・ターゲット層・運用方針について、オンラインにてヒアリングいたします。',
-      },
-      {
-        num: '02',
-        title: 'コンセプト設計',
-        body: 'ターゲットと立地に合わせたコンセプトをご提案。3Dパースで完成イメージをご確認いただけます。',
-      },
-      {
-        num: '03',
-        title: 'お見積もり・ご契約',
-        body: '商材・設置費用・既存家具の撤去費用を含めた一括お見積もりをご提示いたします。',
-      },
-      {
-        num: '04',
-        title: '設置・組み立て',
-        body: '新規家具の一括配送・組み立て・設置まで当社で対応。',
-      },
-      {
-        num: '05',
-        title: '撮影・運用開始',
-        body: 'プラットフォーム掲載用のお写真撮影もオプションでご対応。すぐに集客可能な状態でお引き渡し。',
-      },
-    ],
-  },
-
-  cta: {
-    eyebrow: 'CASE STUDIES',
-    title: ['空間設計の実例は、', { em: '事例ページ' }, 'にてご覧いただけます。'],
-    body: '都内の都市型物件から、観光地の戸建てまで。さまざまな立地・規模の事例をご紹介しております。',
-  },
-
-  download: {
-    label: '資料ダウンロード',
-  },
+  proposal: [
+    { no: '01', label: '現状の把握', t: '今の客室を見直す', b: '間取りや写真、現在の宿泊定員から、空間の使い方と課題を整理します。' },
+    { no: '02', label: 'レイアウト提案', t: '泊まれる人数を検討する', b: 'バンクベッドや家具の配置を見直し、快適性を保ちながら宿泊定員を増やせるか検討します。' },
+    { no: '03', label: 'インテリア提案', t: '泊まりたくなる空間を考える', b: 'ターゲットとなるゲストに合わせて、家具や色・素材をコーディネート。写真でも魅力が伝わる空間を目指します。' },
+    { no: '04', label: '導入計画', t: 'ご予算に合わせて導入を検討する', b: '必要な家具と導入費用の目安を整理し、どこから取り組むかをご相談いただけます。' },
+  ],
+  // 要確認：プラン名は仮称（コピー案 §11）
+  plans: [
+    { label: 'バンクベッド提案プラン', t: '今の部屋を活かして、宿泊定員を見直したい方へ。', b: 'バンクベッドの導入を中心に、物件に合わせたサイズや配置をご提案。既存のインテリアを活かした部分的なリニューアルにもおすすめです。' },
+    { label: 'トータルインテリア提案プラン', t: '客室全体の魅力を高めたい方へ。', b: 'バンクベッドはもちろん、テーブルやソファ、収納など、客室全体の家具とインテリアをご提案。コンセプトに沿った統一感のある空間づくりをサポートします。' },
+  ],
+  quality: [
+    { label: '安全性', t: '安全に使えることを大切に', b: '宿泊施設での利用を想定し、ベッドの仕様や配置、周囲の動線など、安全性に配慮した家具選びを行います。' },
+    { label: '運営のしやすさ', t: '日々の清掃や管理にも配慮', b: '家具の配置や仕様を検討する際には、清掃やベッドメイキングのしやすさなど、運営する側の使い勝手も大切にします。' },
+    { label: 'アフターサポート', t: '導入後のお困りごともご相談ください', b: '家具の使い方や入れ替え、客室の見直しなど、導入後もご相談いただける関係を目指します。' },
+  ],
+  flow: [
+    { num: 'STEP 01', label: 'お問い合わせ・診断', t: '物件の状況をお聞かせください', b: '間取りや写真、宿泊定員、ご予算などをもとに、現状のお悩みやご要望をお伺いします。' },
+    { num: 'STEP 02', label: 'ご提案・お見積もり', t: '物件に合ったプランをご提案', b: 'バンクベッドや家具の配置、インテリアの方向性を検討し、ご要望に合わせたプランと費用をご案内します。' },
+    { num: 'STEP 03', label: 'ご注文・導入', t: 'ご納得いただいたプランで導入へ', b: '内容と費用をご確認いただいたうえで、家具の手配や導入に向けた準備を進めます。' },
+  ],
+  strengths: [
+    { label: '家具の知識', t: '家具の特性を踏まえた提案', b: 'サイズや素材、デザインだけでなく、実際の使い方を考慮して、宿泊施設に適した家具を検討します。' },
+    { label: '空間コーディネート', t: '客室全体で魅力をつくる', b: '一つひとつの家具を個別に選ぶのではなく、色・素材・配置のバランスを考え、統一感のある客室を目指します。' },
+    { label: '課題に合わせた提案', t: '物件ごとの悩みに向き合う', b: '間取りも、宿泊定員も、想定するゲストも施設によって異なります。物件の条件や運営方針を踏まえ、ご提案します。' },
+    { label: '導入のサポート', t: '家具と空間の相談をまとめて', b: 'バンクベッドから客室全体の家具まで、相談先をひとつにまとめることで、オーナーさまの準備をサポートします。' },
+  ],
+  // FAQ は原稿準備中のため非表示（旧原稿のまま。掲載時に差し替える）
+  faq: [
+    { q: '1台（1室）から頼めますか？', a: '1台からご相談いただけます。' },
+    { q: '対応エリアは？', a: '現在の対応エリアは関東です。エリア外の地域は、ご相談ください。' },
+    { q: '診断は無料ですか？', a: '（回答準備中）', later: true },
+    { q: '診断の結果はいつ・どんな形でもらえますか？', a: '（回答準備中）', later: true },
+    { q: '届出の定員を超えませんか？', a: '所在地の基準の範囲内かを確認してから、ご提案します。' },
+    { q: 'どんな物件でも導入できますか？', a: '届出上の定員の上限や部屋の条件によっては、ご提案できない場合があります。' },
+    { q: '既存の家具の撤去も頼めますか？', a: '対応します。範囲と費用は、ご提案時にご案内します。', later: true },
+    { q: '安全性（耐荷重・転落防止）は？', a: '（回答準備中）', later: true },
+    { q: '価格の目安は？', a: '物件の条件で異なります。診断・ご提案でご案内します。' },
+    { q: '納期は？', a: '（回答準備中）', later: true },
+    { q: '壁紙・床は扱いますか？', a: '（回答準備中）', later: true },
+  ],
 };
 
-// ---------- Page hero ----------
+const later = (flag) => (flag ? { 'data-phase': 'later' } : {});
+
+// ---------- S1 FIRST VIEW ----------
 function MinpakuHero() {
   return (
-    <section
-      className="il-page-hero"
-      style={{ backgroundImage: `url(${MINPAKU.heroImage})` }}
-    >
-      <div className="il-page-hero__inner">
-        <p className="il-page-hero__eyebrow">INNOVATION LIFE INC. ／ FOR VACATION RENTALS</p>
-        <h1 className="il-page-hero__title">For&nbsp;Vacation&nbsp;Rentals</h1>
-        <div className="il-page-hero__rule"></div>
-        <div style={{ marginTop: 24 }}>
-          <span className="il-page-hero__title-ja">{MINPAKU.heroTitleJa}</span>
+    <section id="s1" className="il-k2-hero">
+      <div className="il-container il-k2-hero__inner">
+        <div className="il-k2-hero__copy">
+          <p className="il-eyebrow">民泊オーナー・宿泊施設運営事業者の皆さまへ</p>
+          <h1 className="il-k2-hero__title il-mp2-h1">
+            <span>今の広さで、もっと泊まれる。</span><span>もっと選ばれる民泊へ。</span>
+          </h1>
+          <p className="il-k2-hero__lead">バンクベッドから始める、民泊のトータルインテリア提案。</p>
+          <p className="il-k2-hero__sub">
+            限られた客室でも、家具の選び方や配置を変えることで、受け入れられるゲストの幅は広がります。
+          </p>
+          <p className="il-k2-hero__sub">
+            カグラクは、物件に合わせたバンクベッドのご提案から、家具選定・レイアウト・インテリアコーディネートまで、民泊の客室づくりをトータルでサポートします。
+          </p>
+          <div className="il-k2-cta-row">
+            <MpMainCta />
+          </div>
+        </div>
+        <div className="il-k2-hero__media">
+          {/* 生成画像（GPT Image）。原本：民泊業者向け施策/2026-11-26/生成画像/mv-minpaku.png */}
+          <div
+            className="il-k2-hero__photo"
+            role="img"
+            aria-label="バンクベッド2台とソファ、ローテーブルをそろえた客室コーディネートのイメージ"
+            style={{ backgroundImage: 'url(assets/mp2_hero.jpg)', backgroundPosition: '62% center' }}
+          ></div>
+          <p className="il-mp2-cap">バンクベッドを活用した客室コーディネートイメージ</p>
         </div>
       </div>
     </section>
@@ -176,49 +158,74 @@ function MinpakuBreadcrumb() {
   );
 }
 
-function renderRich(arr) {
-  return arr.map((p, i) => {
-    if (typeof p === 'string') return <React.Fragment key={i}>{p}</React.Fragment>;
-    if (p.br) return <br key={i} />;
-    return <em key={i}>{p.em}</em>;
-  });
+// セクション見出し：小見出し（en＋ja）と、見出し（PC のみ行ごとに改行）
+function MpHead({ en, ja, lines }) {
+  return (
+    <div className="il-section-head">
+      <p className="il-eyebrow" style={{ justifyContent: 'center' }}>
+        {en}{en && ja ? '｜' : ''}{ja}
+      </p>
+      <h2 className="il-h-section">
+        {lines.map((l, i) => (
+          <React.Fragment key={i}>{i > 0 && <br className="il-mp2-br-pc" />}{l}</React.Fragment>
+        ))}
+      </h2>
+    </div>
+  );
 }
 
-function MinpakuLead() {
+function MpCard({ c }) {
   return (
-    <section className="il-section--paper" style={{ borderBottom: '1px solid var(--il-linen)' }}>
-      <div className="il-builder-lead">
-        <div>
-          <p className="il-builder-lead__eyebrow">{MINPAKU.lead.eyebrow}</p>
-          <h2 className="il-builder-lead__title">{renderRich(MINPAKU.lead.title)}</h2>
-        </div>
-        <div>
-          <p className="il-builder-lead__body">{MINPAKU.lead.body}</p>
-        </div>
+    <div className="il-s-worry">
+      {c.label && <span className="il-mp2-feature-label">{c.label}</span>}
+      <h3 className="il-s-worry__title">{c.t}</h3>
+      <p className="il-s-worry__body">{c.b}</p>
+    </div>
+  );
+}
+
+function MpCards({ items, className = '' }) {
+  return (
+    <div className={`il-mp2-cards ${className}`}>
+      {items.map((c, i) => <MpCard key={i} c={c} />)}
+    </div>
+  );
+}
+
+// ---------- S2 PROBLEM ----------
+function MinpakuProblem() {
+  return (
+    <section id="s2" className="il-section il-section--paper">
+      <div className="il-container">
+        <MpHead ja="こんなお悩みはありませんか？" lines={['「大人4人」で検索したとき、', 'あなたの民泊は候補に入っていますか？']} />
+        <MpCards items={MINPAKU.problems} />
+        <p className="il-s-bridge">
+          部屋を広げなくても、宿泊の可能性は広げられる。<br />
+          カグラクは、家具と空間づくりからその方法をご提案します。
+        </p>
       </div>
     </section>
   );
 }
 
-// ---------- Features (with tag chips) ----------
-function MinpakuFeatures() {
+// ---------- S3 BUNK BED ----------
+// 従来の FEATURE と同じ形：写真と「見出し＋文章」の2カラムを、左右交互に4つ並べる
+function MinpakuSolution() {
   return (
-    <section className="il-section">
+    <section id="s3" className="il-section">
+      {/* 要確認：バンクベッドのオーダー製作・寸法調整・設置対応の範囲（コピー案 §11） */}
       <div className="il-container">
+        <MpHead en="BUNK BED" ja="空間を有効活用する" lines={['泊まれる人数も、過ごしやすさも。', '物件に合わせたバンクベッド。']} />
         {MINPAKU.features.map((f, i) => (
-          <div key={i} className={`il-feature ${f.reverse ? 'il-feature--reverse' : ''}`}>
-            <div className="il-feature__media" style={{ backgroundImage: `url(${f.image})` }}>
-              <span className="il-feature__media-num">FEATURE {f.num}</span>
+          <div key={f.no} className={`il-feature ${i % 2 === 1 ? 'il-feature--reverse' : ''}`}>
+            {/* 生成画像（GPT Image）。原本：民泊業者向け施策/2026-11-26/生成画像 */}
+            <div className="il-feature__media" role="img" aria-label={f.alt} style={{ backgroundImage: `url(${f.img})` }}>
+              <span className="il-mp2-media-note">※イメージ画像です</span>
             </div>
             <div className="il-feature__body">
-              <p className="il-feature__eyebrow">{f.eyebrow}</p>
-              <h3 className="il-feature__title">{renderRich(f.title)}</h3>
-              <p>{f.body}</p>
-              {f.tags && (
-                <div className="il-feature__tags">
-                  {f.tags.map((t) => <span key={t} className="il-feature__tag">{t}</span>)}
-                </div>
-              )}
+              <p className="il-feature__eyebrow">POINT {f.no}</p>
+              <h3 className="il-feature__title">{f.t[0]}<br />{f.t[1]}</h3>
+              <p>{f.b}</p>
             </div>
           </div>
         ))}
@@ -227,106 +234,257 @@ function MinpakuFeatures() {
   );
 }
 
-// ---------- Metrics (3-card impact summary) ----------
-function MinpakuMetrics() {
-  const m = MINPAKU.metrics;
+// ---------- S4 PROPOSAL ----------
+function MinpakuProposal() {
   return (
-    <section className="il-section il-section--paper">
+    <section id="s4" className="il-section il-section--paper">
+      {/* 要確認：「定員アップ診断」の正式名称・申込条件・料金・成果物（コピー案 §11） */}
       <div className="il-container">
-        <div className="il-section-head">
-          <p className="il-eyebrow">{m.titleEn}</p>
-          <h2 className="il-h-section">{m.title}</h2>
-          <p className="il-section-lede">{m.sub}</p>
-        </div>
-        <div className="il-mp-metrics">
-          {m.items.map((it, i) => (
-            <div key={i} className="il-mp-metric">
-              <div className="il-mp-metric__num">
-                {it.big ? (
-                  <><span className="kpi">{it.kpi}</span><span className="big">{it.big}</span><span className="unit">{it.unit}</span></>
-                ) : (
-                  <><span className={`kpi-text${it.kpi && it.kpi.length > 4 ? ' is-long' : ''}`}>{it.kpi}</span><span className="unit">{it.unit}</span></>
-                )}
-              </div>
-              <h4 className="il-mp-metric__label">{it.label}</h4>
-              <p className="il-mp-metric__body">{it.body}</p>
+        <MpHead en="PROPOSAL" ja="民泊の客室づくり" lines={['ご提案するのは、ベッドだけではありません。', '予約につながる客室づくりです。']} />
+        <p className="il-mp2-lead">
+          物件の広さや間取り、想定するゲスト、ご予算を踏まえ、<br className="il-mp2-br-pc" />宿泊定員と居心地の両面から客室の可能性を考えます。
+        </p>
+        <div className="il-flow il-mp2-flow">
+          {MINPAKU.proposal.map((s) => (
+            <div key={s.no} className="il-flow-step">
+              <span className="il-flow-step__num">{s.no}</span>
+              <span className="il-mp2-feature-label">{s.label}</span>
+              <h3 className="il-flow-step__title">{s.t}</h3>
+              <p className="il-flow-step__body">{s.b}</p>
             </div>
           ))}
+        </div>
+        <p className="il-mp2-note il-mp2-note--center">
+          新規開業はもちろん、すでに運営している民泊施設の客室リニューアルにもご相談いただけます。
+        </p>
+        <div className="il-k2-inset-note il-mp2-inset">
+          <strong>定員を増やすだけが、正解ではありません。</strong>
+          ゲストが快適に過ごせること、オーナーさまが運営しやすいこと。その両方を考えながら、客室づくりをご提案します。
+        </div>
+        <p className="il-mp2-lead il-mp2-lead--after">
+          あなたの物件で、どんな客室づくりができるか。まずはご相談ください。
+        </p>
+        <div className="il-k2-cta-row il-k2-cta-row--center il-mp2-cta-after">
+          <MpMainCta />
         </div>
       </div>
     </section>
   );
 }
 
-// ---------- Flow ----------
-function MinpakuFlow() {
-  const f = MINPAKU.flow;
+// ---------- S5 PLAN ----------
+function MinpakuPlan() {
   return (
-    <section className="il-section">
+    <section id="s5" className="il-section">
+      {/* 要確認：2つのプランの正式名称・内容・価格・対応範囲（コピー案 §11） */}
       <div className="il-container">
-        <div className="il-flow-head">
-          <p className="il-eyebrow">{f.titleEn}</p>
-          <h2 className="il-h-section" style={{ marginBottom: 0 }}>{f.title}</h2>
-          <p className="il-flow-sub">{f.sub}</p>
-        </div>
+        <MpHead en="PLAN" ja="選べるサポート" lines={['ベッドの見直しから、客室まるごとまで。', '選べる2つのプラン。']} />
+        <MpCards items={MINPAKU.plans} className="il-mp2-cards--2" />
+        <p className="il-mp2-note il-mp2-note--center">
+          どちらのプランが適しているか分からない場合も、物件の状況をお聞かせください。
+        </p>
+      </div>
+    </section>
+  );
+}
 
-        <div className="il-flow">
-          {f.steps.map((s) => (
+// ---------- S6 SUPPORT ----------
+// 2つの入口（開業前・運営中）から、共通のトータルサポートへ合流させる構成。
+// 原稿・レイアウト：kaguraku_minpaku_support_design_instruction.md（案1）
+const MP_ICONS = {
+  open: ['M3 11l9-7 9 7v9H3z', 'M12 12v5M9.5 14.5h5'],
+  renew: ['M3 11l9-7 9 7v9H3z', 'M15.3 14.6a3.4 3.4 0 1 1-1-2.6', 'M15.6 10.4v2h-2'],
+  bed: ['M4 4v16M20 4v16', 'M4 9h16M4 16h16', 'M4 6.5h4M4 13.5h4', 'M14.5 9v7M17.5 9v7M14.5 11.5h3M14.5 14h3'],
+  sofa: ['M5 11V8a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v3', 'M3 13a2 2 0 0 1 4 0v2h10v-2a2 2 0 0 1 4 0v4H3z', 'M6 17v2M18 17v2'],
+  plan: ['M4 4h16v16H4z', 'M4 11h7M11 4v4M11 14v6M15 11h5'],
+  check: ['M7 4h10a1 1 0 0 1 1 1v15H6V5a1 1 0 0 1 1-1z', 'M9 9l1.2 1.2L12.5 8M9 14l1.2 1.2L12.5 13', 'M14.5 9.5H16M14.5 14.5H16'],
+};
+
+// 装飾用の線画アイコン（すべて同じ線幅）
+function MpIcon({ name }) {
+  return (
+    <svg className="il-mp2-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">
+      {MP_ICONS[name].map((d, i) => <path key={i} d={d} />)}
+    </svg>
+  );
+}
+
+const MP_SUPPORT = {
+  audiences: [
+    { icon: 'open', label: 'これから開業される方', t: 'ゼロからの客室づくり', b: '客室のコンセプトづくりから家具選び、レイアウトまで。新規開業に向けた空間づくりをサポートします。' },
+    { icon: 'renew', label: 'すでに運営されている方', t: '今ある客室をもっと魅力的に', b: '家具の入れ替えや宿泊定員の見直し、客室のリニューアルまで。今ある物件の魅力を引き出すご提案をします。' },
+  ],
+  services: [
+    { icon: 'bed', t: 'バンクベッドの提案', b: '物件の広さや宿泊定員に合わせて、サイズ・デザイン・配置をご提案します。' },
+    { icon: 'sofa', t: '家具・インテリアの提案', b: 'ベッド以外の家具も含め、客室全体の使いやすさと統一感を考えた家具選びをご提案します。' },
+    { icon: 'plan', t: 'レイアウト・コーディネート', b: 'ゲストの過ごしやすさや運営時の使い勝手に配慮し、空間全体をコーディネートします。' },
+    { icon: 'check', t: '導入に向けたサポート', b: '家具の導入に必要な準備や調整をお手伝いし、客室づくりをサポートします。' },
+  ],
+};
+
+function MinpakuSupport() {
+  return (
+    <section id="s6" className="il-section il-section--paper">
+      {/* 要確認：掲載したサービス範囲が、実際の提供範囲と合っているか（デザイン指示書 §7） */}
+      <div className="il-container">
+        <MpHead en="SUPPORT" ja="客室づくりのパートナー" lines={['開業前も、開業後も。', '客室づくりはカグラクに。']} />
+        <div className="il-mp2-sup">
+          <ul className="il-mp2-sup__audiences">
+            {MP_SUPPORT.audiences.map((a) => (
+              <li key={a.label} className="il-mp2-sup__audience">
+                <MpIcon name={a.icon} />
+                <p className="il-mp2-sup__label">{a.label}</p>
+                <h3 className="il-mp2-sup__title">{a.t}</h3>
+                <p className="il-mp2-sup__body">{a.b}</p>
+              </li>
+            ))}
+          </ul>
+
+          {/* PC：2枚のカードから中央へ合流する線。SP：補足文と下向き矢印 */}
+          <div className="il-mp2-sup__connector" aria-hidden="true"><span></span></div>
+          <p className="il-mp2-sup__bridge">どちらの方もご相談いただけます</p>
+
+          <div className="il-mp2-sup__services">
+            <p className="il-mp2-sup__services-label">カグラクのトータルサポート</p>
+            <h3 className="il-mp2-sup__services-title">家具も、空間も、まとめて相談。</h3>
+            <ul className="il-mp2-sup__grid">
+              {MP_SUPPORT.services.map((s) => (
+                <li key={s.t} className="il-mp2-sup__service">
+                  <MpIcon name={s.icon} />
+                  <div>
+                    <h4 className="il-mp2-sup__service-title">{s.t}</h4>
+                    <p className="il-mp2-sup__body">{s.b}</p>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+// ---------- S7 QUALITY（セクション全体が later） ----------
+function MinpakuQuality() {
+  return (
+    <section id="s7" className="il-section" data-phase="later">
+      {/* 要確認：安全基準への適合、耐荷重・転落防止仕様、導入後の対応範囲（コピー案 §11） */}
+      <div className="il-container">
+        <MpHead en="QUALITY" ja="大切にしていること" lines={['ゲストにも、オーナーさまにも。', '安心して使える客室づくりを。']} />
+        <MpCards items={MINPAKU.quality} />
+      </div>
+    </section>
+  );
+}
+
+// ---------- S8 FLOW ----------
+function MinpakuFlow() {
+  return (
+    <section id="s8" className="il-section il-section--paper">
+      <div className="il-container">
+        <MpHead en="FLOW" ja="ご利用の流れ" lines={['まずは物件のご相談から。', 'ご提案・導入までの3ステップ。']} />
+        <div className="il-flow il-mp2-flow">
+          {MINPAKU.flow.map((s) => (
             <div key={s.num} className="il-flow-step">
               <span className="il-flow-step__num">{s.num}</span>
-              <h4 className="il-flow-step__title">{s.title}</h4>
-              <p className="il-flow-step__body">{s.body}</p>
+              <span className="il-mp2-feature-label">{s.label}</span>
+              <h3 className="il-flow-step__title">{s.t}</h3>
+              <p className="il-flow-step__body">{s.b}</p>
             </div>
           ))}
         </div>
+        <div className="il-k2-inset-note il-mp2-inset">
+          <strong>ご相談時にあるとスムーズなもの</strong>
+          物件の間取り図・客室の写真・現在または希望の宿泊定員・ご予算の目安。すべて揃っていなくても、まずはご相談ください。
+        </div>
       </div>
     </section>
   );
 }
 
-// ---------- Cases CTA ----------
-function MinpakuCasesCTA() {
-  const c = MINPAKU.cta;
+// ---------- S9 ABOUT US ----------
+function MinpakuAbout() {
   return (
-    <section className="il-section il-section--paper">
+    <section id="s9" className="il-section">
+      {/* 要確認：グループ各社の名称・役割は現行のグループ図に準拠（コピー案 §11） */}
       <div className="il-container">
-        <div className="il-section-head">
-          <p className="il-eyebrow">{c.eyebrow}</p>
-          <h2 className="il-h-section">{renderRich(c.title)}</h2>
-          <p className="il-section-lede">{c.body}</p>
+        <div className="il-group__head">
+          <p className="il-group__eyebrow">ABOUT US｜私たちについて</p>
+          <h2 className="il-group__title">
+            家具を知り、空間を知る。<br />
+            4FULは客室づくりの<em>スペシャリスト集団</em>です。
+          </h2>
         </div>
-        <div style={{ textAlign: 'center' }}>
-          <a className="il-btn il-btn--ghost" href="case-list.html">
-            事例一覧を見る
-            <span className="il-arrow"></span>
-          </a>
+        {/* company.html「BUSINESS」と同じ図 */}
+        <div className="il-group__diagram">
+          <img
+            src="assets/business_diagram.webp"
+            alt="4FULグループの事業構造図：DtoC事業（FURneTURE・SESAME）、4FUL（家具の製造・卸売）、プラットフォーム事業（FAITH・カグラク）"
+            style={{ display: 'block', width: '100%', maxWidth: 1080, height: 'auto', margin: '0 auto', gridColumn: '1 / -1', justifySelf: 'center' }}
+          />
+        </div>
+        <p className="il-mp2-lead il-mp2-lead--after">
+          家具とインテリアに関わるグループの知見を活かし、<br className="il-mp2-br-pc" />民泊オーナーさまの空間づくりをサポートします。
+        </p>
+
+        <h3 className="il-mp2-subhead">家具を選ぶだけではできない、<br className="il-mp2-br-pc" />カグラクならではの客室づくり。</h3>
+        <div className="il-s-worries il-mp2-strengths">
+          {MINPAKU.strengths.map((c, i) => <MpCard key={i} c={c} />)}
         </div>
       </div>
     </section>
   );
 }
 
-// ---------- Dual CTA ----------
-function MinpakuDualCTA() {
+// ---------- S10 FAQ（非表示中） ----------
+function MinpakuFAQ() {
+  const [open, setOpen] = React.useState(0);
   return (
-    <section className="il-dual-cta">
-      <div className="il-dual-cta__inner">
-        <div className="il-dual-cta__col">
-          <p className="il-dual-cta__col-eyebrow">FAQ</p>
-          <h3 className="il-dual-cta__col-title">よくあるご質問</h3>
-          <a className="il-btn il-btn--ghost-inv" href="faq.html">
-            よくあるご質問を見る
-            <span className="il-arrow"></span>
-          </a>
+    <section id="s10" className="il-section">
+      <div className="il-container">
+        <MpHead en="FAQ" lines={['よくあるご質問']} />
+        <div className="il-narrow">
+          <div className="il-faq">
+            {MINPAKU.faq.map((f, i) => (
+              <div key={i} className={`il-faq-item ${i === open ? 'is-open' : ''}`} {...later(f.later)}>
+                <button
+                  className="il-faq-q"
+                  onClick={() => setOpen(open === i ? -1 : i)}
+                  aria-expanded={i === open}
+                >
+                  {f.q}
+                  <span className="il-faq-toggle"></span>
+                </button>
+                <div className="il-faq-a">
+                  <div className="il-faq-a-inner">{f.a}</div>
+                </div>
+              </div>
+            ))}
+          </div>
         </div>
-        <div className="il-dual-cta__rule"></div>
-        <div className="il-dual-cta__col">
-          <p className="il-dual-cta__col-eyebrow">CONTACT</p>
-          <h3 className="il-dual-cta__col-title">お問い合わせ</h3>
-          <a className="il-btn il-btn--ghost-inv" href="contact-corporate.html">
-            お問い合わせフォーム
-            <span className="il-arrow"></span>
-          </a>
+      </div>
+    </section>
+  );
+}
+
+// ---------- S11 CONTACT ----------
+function MinpakuContact() {
+  return (
+    <section id="s11" className="il-section il-section--paper">
+      <div className="il-container">
+        <MpHead en="CONTACT" lines={['まずはお気軽にお問い合わせください。']} />
+        <p className="il-mp2-lead">
+          「もう少し多くのゲストを受け入れたい」「今の客室をもっと魅力的にしたい」<br className="il-mp2-br-pc" />「開業に向けて家具をまとめて相談したい」。<br />
+          そんなお悩みを、カグラクにお聞かせください。
+        </p>
+        <div className="il-k2-cta-row il-k2-cta-row--center il-mp2-cta-after">
+          <MpMainCta />
+        </div>
+
+        {/* 資料ダウンロード（リンク先は後で入れる。それまで hidden） */}
+        <div className="il-download" hidden>
+          <a className="il-download__btn" href="#s11">資料ダウンロード</a>
         </div>
       </div>
     </section>
@@ -339,13 +497,17 @@ function MinpakuPage() {
       <ILHeader />
       <MinpakuHero />
       <MinpakuBreadcrumb />
-      <MinpakuLead />
-      <MinpakuFeatures />
-      <MinpakuMetrics />
+      <MinpakuProblem />
+      <MinpakuSolution />
+      <MinpakuProposal />
+      <MinpakuPlan />
+      <MinpakuSupport />
+      <MinpakuQuality />
       <MinpakuFlow />
-      {/* 提案事例：コンテンツ準備中のため一時的に非表示。掲載時はこの行のコメントを外す */}
-      {/* <MinpakuCasesCTA /> */}
-      <MinpakuDualCTA />
+      <MinpakuAbout />
+      {/* よくあるご質問：原稿準備中のため一時的に非表示。掲載時はこの行のコメントを外す */}
+      {/* <MinpakuFAQ /> */}
+      <MinpakuContact />
       <ILFooter />
     </>
   );
