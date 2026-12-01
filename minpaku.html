@@ -59,6 +59,15 @@ body:not(.is-min) [data-phase="min"] { display: none !important; }
   /* ファーストビュー：コピーと写真の間を詰め、写真を大きく見せる */
   #s1 .il-k2-hero__inner { grid-template-columns: 0.9fr 1.1fr; gap: 32px; }
 }
+/* ファーストビュー（1列表示のとき）：写真を見出しの直後に差し込む。PC（960px以上）は変更なし */
+@media (max-width: 959px) {
+  #s1 .il-k2-hero__inner { gap: 0; }
+  #s1 .il-k2-hero__copy { display: contents; }
+  #s1 .il-k2-hero__copy > * { order: 3; }
+  #s1 .il-k2-hero__copy > .il-eyebrow { order: 1; }
+  #s1 .il-k2-hero__copy > h1 { order: 2; }
+  #s1 .il-k2-hero__media { order: 2; margin-top: 24px; }
+}
 .il-mp2-note { font-family: "Noto Sans JP", sans-serif; font-size: 12px; line-height: 1.8; color: var(--il-stone); margin: 14px 0 0; letter-spacing: 0.02em; }
 .il-mp2-note--center { text-align: center; margin-top: 28px; }
 .il-mp2-ph { width: 100%; display: flex; align-items: center; justify-content: center; background: var(--il-linen); border-radius: 4px; }
