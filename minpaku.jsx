@@ -6,7 +6,7 @@
 // CTA は「お問い合わせする」→ 既存のお問い合わせフォームに統一している。
 //
 // 表示の切り替え：<body class="is-min"> で data-phase="later" のブロックが消える
-// （現在 later は S7 と、非表示中の FAQ の一部だけ）。
+// （現在 later は S7 だけ）。
 // 「要確認」のコメントは公開前に消す。
 // ============================================================
 
@@ -90,23 +90,19 @@ const MINPAKU = {
     { label: '課題に合わせた提案', t: '物件ごとの悩みに向き合う', b: '間取りも、宿泊定員も、想定するゲストも施設によって異なります。物件の条件や運営方針を踏まえ、ご提案します。' },
     { label: '導入のサポート', t: '家具と空間の相談をまとめて', b: 'バンクベッドから客室全体の家具まで、相談先をひとつにまとめることで、オーナーさまの準備をサポートします。' },
   ],
-  // FAQ は原稿準備中のため非表示（旧原稿のまま。掲載時に差し替える）
+  // FAQ（2026-12-04 確定：1台から可／全国対応。北海道・沖縄・離島は別途見積もり）
   faq: [
-    { q: '1台（1室）から頼めますか？', a: '1台からご相談いただけます。' },
-    { q: '対応エリアは？', a: '現在の対応エリアは関東です。エリア外の地域は、ご相談ください。' },
-    { q: '診断は無料ですか？', a: '（回答準備中）', later: true },
-    { q: '診断の結果はいつ・どんな形でもらえますか？', a: '（回答準備中）', later: true },
-    { q: '届出の定員を超えませんか？', a: '所在地の基準の範囲内かを確認してから、ご提案します。' },
-    { q: 'どんな物件でも導入できますか？', a: '届出上の定員の上限や部屋の条件によっては、ご提案できない場合があります。' },
-    { q: '既存の家具の撤去も頼めますか？', a: '対応します。範囲と費用は、ご提案時にご案内します。', later: true },
-    { q: '安全性（耐荷重・転落防止）は？', a: '（回答準備中）', later: true },
-    { q: '価格の目安は？', a: '物件の条件で異なります。診断・ご提案でご案内します。' },
-    { q: '納期は？', a: '（回答準備中）', later: true },
-    { q: '壁紙・床は扱いますか？', a: '（回答準備中）', later: true },
+    {
+      q: 'バンクベッドは1台からでも注文できますか？',
+      a: 'はい、1台からご注文いただけます。1室だけの導入から、複数の客室・物件への一括導入まで、施設の規模やご要望に合わせてご提案します。',
+    },
+    {
+      q: 'どのエリアの物件に対応していますか？',
+      a: '全国の民泊施設・物件に対応しております。エリアを問わず、お気軽にご相談ください。',
+      note: '※北海道・沖縄・離島については、別途お見積もりとなります。',
+    },
   ],
 };
-
-const later = (flag) => (flag ? { 'data-phase': 'later' } : {});
 
 // ---------- S1 FIRST VIEW ----------
 function MinpakuHero() {
@@ -159,7 +155,7 @@ function MinpakuBreadcrumb() {
 }
 
 // セクション見出し：小見出し（en＋ja）と、見出し（PC のみ行ごとに改行）
-function MpHead({ en, ja, lines, children }) {
+function MpHead({ en, ja, lines, keepLines, children }) {
   return (
     <div className="il-section-head">
       <p className="il-eyebrow" style={{ justifyContent: 'center' }}>
@@ -167,7 +163,11 @@ function MpHead({ en, ja, lines, children }) {
       </p>
       <h2 className="il-h-section">
         {lines.map((l, i) => (
-          <React.Fragment key={i}>{i > 0 && <br className="il-mp2-br-pc" />}{l}</React.Fragment>
+          <React.Fragment key={i}>
+            {i > 0 && <br className="il-mp2-br-pc" />}
+            {/* keepLines：スマホでも行の途中で折り返さない */}
+            {keepLines ? <span style={{ display: 'inline-block' }}>{l}</span> : l}
+          </React.Fragment>
         ))}
       </h2>
       {children}
@@ -450,27 +450,32 @@ function MinpakuAbout() {
   );
 }
 
-// ---------- S10 FAQ（非表示中） ----------
+// ---------- S10 FAQ ----------
+// faq.html と同じ部品・同じ開閉の動き
 function MinpakuFAQ() {
   const [open, setOpen] = React.useState(0);
   return (
     <section id="s10" className="il-section">
       <div className="il-container">
-        <MpHead en="FAQ" lines={['よくあるご質問']} />
-        <div className="il-narrow">
-          <div className="il-faq">
+        <MpHead en="FAQ" ja="よくあるご質問" lines={['ご相談の前に、', 'よくいただくご質問。']} keepLines />
+        <div className="il-narrow" style={{ maxWidth: 980 }}>
+          <div className="il-faq il-faq--paper">
             {MINPAKU.faq.map((f, i) => (
-              <div key={i} className={`il-faq-item ${i === open ? 'is-open' : ''}`} {...later(f.later)}>
+              <div key={i} className={`il-faq-item ${i === open ? 'is-open' : ''}`}>
                 <button
                   className="il-faq-q"
                   onClick={() => setOpen(open === i ? -1 : i)}
                   aria-expanded={i === open}
                 >
-                  {f.q}
+                  <span className="il-faq-q__num">Q{i + 1}.</span>
+                  <span className="il-faq-q__text">{f.q}</span>
                   <span className="il-faq-toggle"></span>
                 </button>
                 <div className="il-faq-a">
-                  <div className="il-faq-a-inner">{f.a}</div>
+                  <div className="il-faq-a-inner">
+                    {f.a}
+                    {f.note && <span className="il-mp2-faq-note">{f.note}</span>}
+                  </div>
                 </div>
               </div>
             ))}
@@ -518,8 +523,7 @@ function MinpakuPage() {
       <MinpakuQuality />
       <MinpakuFlow />
       <MinpakuAbout />
-      {/* よくあるご質問：原稿準備中のため一時的に非表示。掲載時はこの行のコメントを外す */}
-      {/* <MinpakuFAQ /> */}
+      <MinpakuFAQ />
       <MinpakuContact />
       <ILFooter />
     </>
